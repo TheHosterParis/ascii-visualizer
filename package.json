@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "publisher": "YMOUEN",
   "engines": {
-    "vscode": "^1.60.0"
+    "vscode": "^1.75.0"
   },
   "categories": [
     "Other"
@@ -37,20 +37,20 @@
         "command": "asciiVisualizer.openSidebar",
         "title": "Open ASCII Visualizer Sidebar"
       }
-    ],
-    "repository": {
-      "type": "git",
-      "url": "https://github.com/TheHosterParis/ascii-visualizer.git"
-    },
-    "homepage": "https://github.com/TheHosterParis/ascii-visualizer",
-    "bugs": {
-      "url": "https://github.com/TheHosterParis/ascii-visualizer/issues"
-    },
-    "files": [
-      "extension.js",
-      "package.json",
-      "webview/**",
-      "media/**"
     ]
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheHosterParis/ascii-visualizer.git"
+  },
+  "homepage": "https://github.com/TheHosterParis/ascii-visualizer",
+  "bugs": {
+    "url": "https://github.com/TheHosterParis/ascii-visualizer/issues"
+  },
+  "files": [
+    "extension.js",
+    "package.json",
+    "webview/**",
+    "media/**"
+  ]
 }
