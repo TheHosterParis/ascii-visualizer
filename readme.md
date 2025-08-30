@@ -27,7 +27,7 @@ Visualisez la musique en temps réel sous forme d'onde animée ASCII directement
 1. Cloner ce dépôt
 2. Installer les dépendances (si besoin)
 3. Lancer `vsce package` pour générer le `.vsix`
-4. Installer localement dans VSCode
+4. Installer localement dans VSCode: code --install-extension ascii-visualizer-1.0.0.vsix
 
 ---
 

@@ -1,53 +1,56 @@
 {
-    "name": "ascii-audio-visualizer",
-    "displayName": "ASCII Audio Visualizer",
-    "description": "Visualise music as an animated ASCII waveform",
-    "version": "1.0.0",
-    "publisher": "momi",
-    "engines": {
-      "vscode": "^1.60.0"
-    },
-    "categories": [
-      "Other"
-    ],
-    "activationEvents": [
-      "onView:asciiVisualizerView"
-    ],
-    "main": "./extension.js",
-    "contributes": {
-      "viewsContainers": {
-        "activitybar": [
-          {
-            "id": "asciiVisualizerSidebar",
-            "title": "ASCII Visualizer",
-            "icon": "media/icon.svg"
-          }
-        ]
-      },
-      "views": {
-        "asciiVisualizerSidebar": [
-          {
-            "id": "asciiVisualizerView",
-            "name": "Visualizer"
-          }
-        ]
-      },
-      "commands": [
+  "name": "ascii-audio-visualizer",
+  "displayName": "ASCII Audio Visualizer",
+  "description": "Visualise music as an animated ASCII waveform",
+  "version": "1.0.0",
+  "publisher": "YMOUEN",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:asciiVisualizerView"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
         {
-          "command": "asciiVisualizer.openSidebar",
-          "title": "Open ASCII Visualizer Sidebar"
+          "id": "asciiVisualizerSidebar",
+          "title": "ASCII Visualizer",
+          "icon": "media/icon.svg"
         }
-      ],
-      "repository": {
-        "type": "git",
-        "url": "https://github.com/tonpseudo/tonrepo.git"
-      },
-      "files": [
-        "extension.js",
-        "package.json",
-        "webview/**",
-        "media/**"
       ]
-    }
+    },
+    "views": {
+      "asciiVisualizerSidebar": [
+        {
+          "id": "asciiVisualizerView",
+          "name": "Visualizer"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "asciiVisualizer.openSidebar",
+        "title": "Open ASCII Visualizer Sidebar"
+      }
+    ],
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/TheHosterParis/ascii-visualizer.git"
+    },
+    "homepage": "https://github.com/TheHosterParis/ascii-visualizer",
+    "bugs": {
+      "url": "https://github.com/TheHosterParis/ascii-visualizer/issues"
+    },
+    "files": [
+      "extension.js",
+      "package.json",
+      "webview/**",
+      "media/**"
+    ]
   }
-  
+}
