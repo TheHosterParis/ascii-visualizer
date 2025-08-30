@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ASCII Wave Oscillation</title>
+  <style>
+    body {
+      background: #111;
+      color: #0f0;
+      font-family: monospace;
+      font-size: 14px;
+      margin: 0;
+      padding: 10px;
+      white-space: pre;
+      overflow: hidden;
+    }
+
+    #ascii {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .line {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .char {
+      width: 1ch;
+      display: inline-block;
+    }
+
+    #controls {
+      margin-bottom: 10px;
+    }
+
+    input, label {
+      color: #0f0;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div id="controls">
+    <label for="fileInput">🎵 <strong>Choisir un fichier audio :</strong> </label>
+    <input type="file" id="fileInput" accept="audio/*">
+    <br><br>
+    <audio id="audio" controls></audio>
+  </div>
+
+  <div id="ascii"></div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const audio = document.getElementById('audio');
+    const ascii = document.getElementById('ascii');
+
+    let audioCtx, analyser, source;
+
+    const charGroups = [
+      ['_'],                                     // silence
+      ['.', ',', '`', '\''],                     // bas
+      ['-', ':', ';'],                           // moyen
+      ['+', '=', '^'],                           // moyen-haut
+      ['*', 'o', 'x', '0'],                       // haut
+      ['#', '%', '¤'],                            // très haut
+      ['★', '✶', '✦'],                            // max
+    ];
+
+    const colors = [
+      '#333',      // silence
+      '#00ff99',   // vert
+      '#aaff00',   // jaune-vert
+      '#ffff00',   // jaune
+      '#ffaa00',   // orange
+      '#ff0055',   // rose
+      '#ff66ff',   // violet
+    ];
+
+    const ROWS = 20;    // hauteur en lignes
+    const COLS = 80;    // largeur de l'onde (nb de colonnes)
+
+    // initialisation du buffer d'affichage
+    let buffer = Array.from({ length: ROWS }, () =>
+      Array(COLS).fill({ char: '_', color: '#333' })
+    );
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const fileURL = URL.createObjectURL(file);
+      audio.src = fileURL;
+      audio.play().then(() => {
+        if (!audioCtx) startVisualizer();
+      });
+    });
+
+    function startVisualizer() {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+
+      source = audioCtx.createMediaElementSource(audio);
+      source.connect(analyser);
+      analyser.connect(audioCtx.destination);
+
+      const bufferLength = analyser.frequencyBinCount;
+      const dataArray = new Uint8Array(bufferLength);
+
+      function draw() {
+        requestAnimationFrame(draw);
+        analyser.getByteFrequencyData(dataArray);
+
+        // On choisit une partie du spectre à mapper
+        const step = Math.floor(bufferLength / COLS);
+        const newColumn = [];
+
+        for (let i = 0; i < COLS; i++) {
+          const v = dataArray[i * step];
+          const normalized = v / 256;
+
+          let level = Math.floor(normalized * (charGroups.length - 1));
+          if (v < 10) level = 0;
+
+          const chars = charGroups[level];
+          const char = chars[Math.floor(Math.random() * chars.length)];
+          const color = colors[level];
+
+          // Calcule la hauteur (ligne) Y de l’onde, centrée verticalement
+          const y = Math.floor((1 - normalized) * (ROWS - 1));
+
+          // Crée une colonne vide
+          const column = Array(ROWS).fill({ char: '_', color: '#333' });
+          column[y] = { char, color };
+
+          newColumn.push(column);
+        }
+
+        // Met à jour le buffer (ligne par ligne)
+        for (let y = 0; y < ROWS; y++) {
+          for (let x = 0; x < COLS; x++) {
+            buffer[y][x] = newColumn[x][y];
+          }
+        }
+
+        render();
+      }
+
+      function render() {
+        ascii.innerHTML = '';
+        for (let row of buffer) {
+          const line = document.createElement('div');
+          line.className = 'line';
+          for (let { char, color } of row) {
+            const span = document.createElement('span');
+            span.className = 'char';
+            span.textContent = char;
+            span.style.color = color;
+            line.appendChild(span);
+          }
+          ascii.appendChild(line);
+        }
+      }
+
+      draw();
+    }
+  </script>
+</body>
+</html>
